@@ -330,10 +330,12 @@ class ReflectionFreeDeserializerTest {
                 .body("label", is(nullValue()));
     }
 
-    // -- @JsonUnwrapped regression (passes when inner type has no generated serialiser) --
-    // Quarkus detects @JsonUnwrapped on PersonWithAddress and skips serialiser
-    // generation for it. Address has no generated serialiser either (no endpoint
-    // returns it directly), so standard Jackson handles everything.
+    // -- @JsonUnwrapped, simple case (#53765) --
+    // On Quarkus 4.0.2 both PersonWithAddress$quarkusjacksonserializer and
+    // Address$quarkusjacksonserializer are generated (listed in
+    // build/quarkus-app/quarkus/generated-bytecode.jar after quarkusBuild), even
+    // though no endpoint returns Address directly, so the generated serialisers
+    // are expected to handle the unwrapping here.
 
     @Test
     void unwrapped_simple_shouldFlattenFields() {
