@@ -1,9 +1,9 @@
 package com.beachape;
 
-import com.fasterxml.jackson.databind.exc.MismatchedInputException;
 import jakarta.ws.rs.core.Response;
 import jakarta.ws.rs.ext.ExceptionMapper;
 import jakarta.ws.rs.ext.Provider;
+import tools.jackson.databind.exc.MismatchedInputException;
 
 @Provider
 public class MismatchedInputExceptionMapper implements ExceptionMapper<MismatchedInputException> {

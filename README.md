@@ -56,4 +56,4 @@ Toggling `quarkus.rest.jackson.optimization.enable-reflection-free-serializers=f
 ## Requirements
 
 * Java 25
-* Quarkus 3.37.1
+* Quarkus 4.0.2
