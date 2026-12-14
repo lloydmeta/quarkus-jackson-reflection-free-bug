@@ -92,7 +92,7 @@ Building this repo's history with `quarkusBuild`:
 * at 3.37.1 (commit [5226067](https://github.com/lloydmeta/quarkus-jackson-reflection-free-bug/commit/5226067)), a deserialiser is generated for every request DTO, records included (`GreetingRequest`, `BatchRequest`, `SortedMapRequest`, and so on)
 * at 3.37.2 (commit [b34af06](https://github.com/lloydmeta/quarkus-jackson-reflection-free-bug/commit/b34af06)), only `AnySetterRequest` and `DefaultValueRequest` get one; the serialiser list is the same as on 4.0.2
 
-The upstream change behind this was not identified.  It is not #55279, which only changes the exception thrown for unknown fields.
+The upstream change is [#55309](https://github.com/quarkusio/quarkus/pull/55309) ("Opt-out Kotlin classes from generation of reflection-free Jackson serializers", milestone 3.37.2, backported to the 3.37 branch in [#55332](https://github.com/quarkusio/quarkus/pull/55332)).  At 3.37.1, `JacksonCodeGenerator.create(Collection<ClassInfo>)` queued every class it was given with `toBeGenerated.addAll(classInfos)`, so `shouldGenerateCodeFor` only filtered the nested types reached from them.  #55309 makes each of those classes pass `shouldGenerateCodeFor` first, and the deserialiser override of that method already required `classInfo.hasNoArgsConstructor()`, which these records do not have.  4.0.2 keeps that check in `createFromTypes`.  It is not #55279, which only changes the exception thrown for unknown fields.
 
 ### Consequences
 
